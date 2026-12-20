@@ -1,0 +1,41 @@
+@use "sass:math";
+@use "_misc/_vars" as *;
+@forward "_misc/_vars";
+
+@use "_misc/_functions";
+@forward "_misc/_functions";
+
+@use "_misc/_mixins";
+@forward "_misc/_mixins";
+
+@use "fonts";
+// @import "fonts-auto";
+
+// основные стили икомун
+// use"../fonts/icomoon/style";
+// изменен путь до файлов. Архив, полученный с сайта icomoon, распаковывать в fonts
+// @use "_misc/_icomoon-custom";
+
+// svg-sprite
+// @import "_misc/_sprite-svg.scss";
+
+@use "_misc/_media-mixins";
+@forward "_misc/_media-mixins";
+// @use "libs";
+
+
+// @import "_misc/smart-grid";
+// @import "_misc/_counter";
+// @import "_misc/multilevel-panel"; //только multilevel-panel, без разворачивания на десктоп. Требует подключения multilevel-panel/multilevel-panel.js
+// @import "_misc/multilevel-dropdown-panel"; //multilevel-panel совместно с multilevel-dropdown. Требует подключения multilevel-panel/multilevel-panel.js + /multilevel-dropdown/multidropdown.js
+// @import "_misc/multilevel-dropdown";//простое многоуровневое меню/ Требует подключения libs-vanilla/multilevel-dropdown/multidropdown.js, mobileDetect.js + siblings.js + removeClass
+// @import "_misc/single-dropdown";//один или несколько дропдаунов в составе обычного меню. Требует подключения service-functions/dropdown-toggle.js, mobileDetect.js + siblings.js + removeClass
+
+// @use "_misc/_adjustment";
+// @forward "_misc/_adjustment";
+
+// @use "_misc/_ui";
+
+// @import "_sections/**/*";
+
+// @import "_media";
