@@ -2,21 +2,22 @@
 import Favorites from './components/Favorites.vue'
 import Search from './components/Search.vue'
 import Sneakers from '@/components/Sneakers.vue'
-import ToDos from "@/components/todo/ToDos.vue"
+import ToDoProject from "@/components/todo/ToDoProject.vue"
+import MainHeader from "@/components/todo/headers/MainHeader.vue"
 
 import {ref, shallowRef,  provide, inject } from 'vue'
 
 const data = ref({name: 'Skotnik', lastname: 'bredov'})
 
-provide("provision_key_name", data)
+// provide("provision_key_name", data)
 
-const $modals = inject("$modals");
+// const $modals = inject("$modals");
 
-$modals.show("myModal").then(() => {
-       // Модал принят.
-}, () => {
-       //Модал отменен.
-})
+// $modals.show("myModal").then(() => {
+//        // Модал принят.
+// }, () => {
+//        //Модал отменен.
+// })
 
 // const tabs = {
 //   favorites: Favorites,
@@ -28,14 +29,17 @@ $modals.show("myModal").then(() => {
 </script>
 
 <template>
+    <div class="todo">
+      <main-header></main-header>
+      <to-do-project></to-do-project> 
+      <!-- <main></main> -->
+    </div>
     <Modal name="myModal" title="Пример модального компонента">
          Здесь есть важное содержание
   </Modal>
 
     <!-- <i class="fa-brands fa-vuejs"></i> -->
-    <to-dos></to-dos> 
-    <h2>parent componetnt</h2>
-    <div>{{data}}</div>
+
     <!-- <h1>My favorites movies</h1>
     <div>
       <button @click="currentTab=tabs.favorites">Favorites</button>
@@ -53,5 +57,15 @@ $modals.show("myModal").then(() => {
    display: grid;
    gap: 30px;
    margin-bottom: 40px;
+  }
+  .todo {
+		height: 100%;
+		display: grid;
+		grid-template-rows: 50px 1fr;
+    align-content: center;
+		background-color: #607D8B;
+	}
+  #app{
+    height: 100dvh;
   }
 </style>

@@ -24,12 +24,13 @@ export default defineConfig({
         `
       }
     },
-    dev: {
-      sourcemap: {
-        js: true,
-        css: true,
-      },
-    },
+    // dev: {
+    //   sourcemap: {
+    //     js: true,
+    //     css: true,
+    //   },
+    // },
+    devSourcemap: true
   },
   api: 'modern-compiler'
 })
