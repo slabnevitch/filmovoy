@@ -1,22 +1,9 @@
 <template>
-		<!-- <h1>todos</h1>
-		<div>{{todoList}}</div>
-		<div>{{todoText}}</div> -->
-
 		<div class="todo__body">
-			<div class="todo__search-form">
-				<input
-					v-model="todoText"
-					@keyup.enter="addToDo"
-					type="text" name="name" class="todo__input" placeholder="Type here your to-do item">
-				<button 
-					@click="clearTodoText"
-					class="todo__search-btn button-clear"><i class="fa-solid fa-x"></i></button>
-				<button 
-					@click="addToDo"
-					class="todo__search-btn button-add"><i class="fa-sharp fa-solid fa-plus"></i></button>
-			</div>
-			<div class="todo__list list-todo">
+			<to-do-summary
+				:items="todoList"></to-do-summary>
+			<to-do-filter></to-do-filter>
+			<!-- <div class="todo__list list-todo">
 				<div class="list-todo__chapter">
 					<div class="list-todo__header">Pending ({{pending.length}})</div>
 					<ul class="list-todo__list">
@@ -49,32 +36,94 @@
 					</ul>
 				</div>
 			</div>
-		</div>
+ -->		</div>
 </template>
 
 <script setup>
-	import {ref, computed} from 'vue';
+	import {ref, computed, inject} from 'vue';
+	import todoService from '@/services/todo';
+	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
+	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
 
-	const todoText = ref('');
+
+	const $modals = inject("$modals");
+	const filter = ref('');//строка поиска по названию
+	const emptyItem = ref(todoService.getDefault());//создаем реактивный пустой шаблон айтема
 	const todoList = ref([]);
-	const pending = computed(() => todoList.value.filter(item => !item.checked));
-	const done = computed(() => todoList.value.filter(item => item.checked));
 
-	const clearTodoText = () => todoText.value = '';
-	
-	function addToDo(){
-		console.log('addToDo');
-		
-		if(todoText.value && todoText.value !== ''){
-			todoList.value.push({
-				id: new Date().valueOf(),
-				text: todoText.value,
-				checked: false
-			});
+	function showModal(new_item = true, item = {}) {
 
-			clearTodoText();
-		} 
+		if (new_item) {
+        // Prepare a new item
+			emptyItem.value = todoService.getDefault()
+		} else {
+        // Make a copy of the item for editing
+			emptyItem.value = todoService.makeCopy(item);
+		}
+
+    // Open the modal
+		$modals.show("newEditItem").then(() => {
+			if (new_item) {
+            // Add to the list
+				todoList.value.push(emptyItem.value)
+			} else {
+            // Replace item
+				let index = getIndex(item);
+				if (index >= 0) {
+					todoList.value[index] = emptyItem.value
+				} else {
+					alert("Error updating the item")
+				}
+			}
+		}, () => {
+        // Handle cancellation, in this case, just ignore.
+		})
 	}
+
+	function deleteItem(item) {
+	    $modals.show("deleteItem").then(() => {
+	        let index = getIndex(item);
+	        if (index >= 0) {
+	           todoList.value.splice(index, 1)
+	        }
+	    }, () => { })
+	}
+
+	function getIndex(item) {
+	    let index = todoList.value.findIndex(it => {
+	        return it.id == item.id
+	    })
+	    if (index == -1) {
+	        return false
+	    } else {
+	        return index
+	    }
+	}
+
+	function toggleStatus(item){
+	    item.status=todoService.toggleStatus(item.status)
+	}
+
+	// const todoText = ref('');
+	// const todoList = ref([]);
+	// const pending = computed(() => todoList.value.filter(item => !item.checked));
+	// const done = computed(() => todoList.value.filter(item => item.checked));
+
+	// const clearTodoText = () => todoText.value = '';
+	
+	// function addToDo(){
+	// 	console.log('addToDo');
+		
+	// 	if(todoText.value && todoText.value !== ''){
+	// 		todoList.value.push({
+	// 			id: new Date().valueOf(),
+	// 			text: todoText.value,
+	// 			checked: false
+	// 		});
+
+	// 		clearTodoText();
+	// 	} 
+	// }
 </script>
 
 <style lang="scss" scoped>
@@ -83,39 +132,12 @@
 		// 	max-width: 500px;
 		// 	margin-inline: auto;
 		// }
-		.todo__body {
+	.todo__body {
 			width: 100%;
 		max-width: 960px;
 		margin-inline: auto;
 		border: 1px solid #97A4AA;
 	}
-	.todo__search-form {
-		padding: 5px;
-		display: grid;
-		grid-template-columns: 1fr 32px 32px;
-		background-color: #F1F1F1;
-	}
-	.todo__input {}
-	.todo__search-btn{
-		aspect-ratio: 1;
-		@include but-null();
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-	}
-	.todo__search-btn {}
-	.button-clear {
-		background-color: #A1A1A1;
-		color: #000;
-	}
-	.button-add {
-		background-color: $accent;
-		color: #fff;
-	}
-	.fa-x {}
-	.fa-sharp {}
-	.fa-plus {}
 	.todo__list {}
 	.list-todo {}
 	.list-todo__chapter {}
