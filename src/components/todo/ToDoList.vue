@@ -1,11 +1,17 @@
 <script setup >
+    import todoService from '@/services/todo';
+
     const $props = defineProps({
         todos: {
             type: Array,
             default: () => []
         }
     });
+    const $emit = defineEmits(['edit', 'toggleStatus', 'delete']);
 
+    function emits(emit, payload){
+        $emit(emit, payload);
+    }
 </script>
 
 <template>
@@ -28,18 +34,20 @@
                     {{ i+1 }}
                 </td>
                 <td>
-                    <i class="fa-solid fa-2x fa-square w3-text-light-gray" v-if="todo.status=='not_started'"></i>
-                    <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
-                    <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i>
+                    <button @click="emits('toggleStatus', todo)">
+                        <i class="fa-solid fa-2x fa-square w3-text-light-gray" v-if="todo.status=='not_started'"></i>
+                        <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
+                        <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i>
+                    </button>
 
                 </td>
                 <td>{{ todo.text }}</td>
                 <td>
-                    <button>
+                    <button @click="emits('edit', todo)">
                         <i class="fa-solid fa-pen-to-square"></i>
                             Edit
                     </button>
-                    <button>
+                    <button @click="emits('delete', todo)">
                         <i class="fa-solid fa-trash-can"></i>
                             Delete
                     </button>

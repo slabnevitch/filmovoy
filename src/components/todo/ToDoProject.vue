@@ -95,7 +95,10 @@
 			<to-do-filter v-model="filter"></to-do-filter>
 			<div>{{ todoList }}</div>
 			<to-do-list
-				:todos="todoList">
+				:todos="todoList"
+				@toggle="toggleStatus"
+				@delete="deleteItem"
+				>
 				<button @click="showModal(true)">New item</button>
 			</to-do-list>
 			<!-- Modals -->
