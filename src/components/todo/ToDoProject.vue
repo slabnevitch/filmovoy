@@ -1,49 +1,10 @@
-<template>
-		<div class="todo__body">
-			<to-do-summary
-				:items="todoList"></to-do-summary>
-			<to-do-filter></to-do-filter>
-			<!-- <div class="todo__list list-todo">
-				<div class="list-todo__chapter">
-					<div class="list-todo__header">Pending ({{pending.length}})</div>
-					<ul class="list-todo__list">
-						<li v-for="item in pending"
-							:key="item.id"
-							class="list-todo__item">
-								<input v-model="item.checked"
-									type="checkbox" name="checkitem" class="list-todo__check">
-								<div class="list-todo__name">{{item.text}}</div>
-						</li>
-						<li v-if="pending.length == 0" class="list-todo__item">
-							<h4>No tasks pending</h4>
-						</li>
-					</ul>
-				</div>
-
-				<div class="list-todo__chapter">
-					<div class="list-todo__header">Completed ({{done.length}})</div>
-					<ul class="list-todo__list">
-						<li v-for="item in done"
-							:key="item.id"
-							class="list-todo__item">
-							<input v-model="item.checked"
-								type="checkbox" name="checkitem" class="list-todo__check">
-							<div class="list-todo__name">{{item.text}}</div>
-						</li>
-						<li v-if="done.length == 0" class="list-todo__item">
-							<h4>No tasks done</h4>
-						</li>
-					</ul>
-				</div>
-			</div>
- -->		</div>
-</template>
-
 <script setup>
 	import {ref, computed, inject} from 'vue';
 	import todoService from '@/services/todo';
 	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
 	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
+	import ToDoItemForm from '@/components/todo/ToDoItemForm.vue';
+	import ToDoList from '@/components/todo/ToDoList.vue';
 
 
 	const $modals = inject("$modals");
@@ -52,8 +13,9 @@
 	const todoList = ref([]);
 
 	function showModal(new_item = true, item = {}) {
-
+		console.log('showModal')
 		if (new_item) {
+			console.log('IF')
         // Prepare a new item
 			emptyItem.value = todoService.getDefault()
 		} else {
@@ -125,6 +87,59 @@
 	// 	} 
 	// }
 </script>
+
+<template>
+		<div class="todo__body">
+			<to-do-summary
+				:items="todoList"></to-do-summary>
+			<to-do-filter v-model="filter"></to-do-filter>
+			<div>{{ todoList }}</div>
+			<to-do-list
+				:todos="todoList">
+				<button @click="showModal(true)">New item</button>
+			</to-do-list>
+			<!-- Modals -->
+			<Modal name="newEditItem" title="To Do Item">
+				<to-do-item-form v-model="emptyItem"></to-do-item-form>
+			</Modal>
+	
+			<!-- <div class="todo__list list-todo">
+				<div class="list-todo__chapter">
+					<div class="list-todo__header">Pending ({{pending.length}})</div>
+					<ul class="list-todo__list">
+						<li v-for="item in pending"
+							:key="item.id"
+							class="list-todo__item">
+								<input v-model="item.checked"
+									type="checkbox" name="checkitem" class="list-todo__check">
+								<div class="list-todo__name">{{item.text}}</div>
+						</li>
+						<li v-if="pending.length == 0" class="list-todo__item">
+							<h4>No tasks pending</h4>
+						</li>
+					</ul>
+				</div>
+
+				<div class="list-todo__chapter">
+					<div class="list-todo__header">Completed ({{done.length}})</div>
+					<ul class="list-todo__list">
+						<li v-for="item in done"
+							:key="item.id"
+							class="list-todo__item">
+							<input v-model="item.checked"
+								type="checkbox" name="checkitem" class="list-todo__check">
+							<div class="list-todo__name">{{item.text}}</div>
+						</li>
+						<li v-if="done.length == 0" class="list-todo__item">
+							<h4>No tasks done</h4>
+						</li>
+					</ul>
+				</div>
+			</div>
+ -->		</div>
+</template>
+
+
 
 <style lang="scss" scoped>
 	

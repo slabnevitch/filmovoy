@@ -1,15 +1,20 @@
 <script setup>
-
-
+	import {watch, toRef} from 'vue'
+	const model = defineModel();
+	console.log(toRef(model.value))
+	function clear(){
+		model.value="";
+	}
+	
 </script>
 
 <template>
 	<div class="todo__search-form">
 		<input
-			v-model="filter"
+			v-model="model"
 			type="text" name="name" class="todo__input" placeholder="Type here your to-do item">
 		<button 
-			@click="clearTodoText"
+			@click="clear"
 			class="todo__search-btn button-clear"><i class="fa-solid fa-x"></i></button>
 	</div>
 </template>

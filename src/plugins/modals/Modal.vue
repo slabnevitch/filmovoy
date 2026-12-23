@@ -27,9 +27,11 @@
 	}
 </script>
 
-<style lang="css" scoped>
+<style lang="scss" scoped>
 	.viewport-wrapper{
 		position: fixed;
+		left: 0;
+		top: 0;
 		width: 100%;
 		height: 100%;
 		display: flex;
@@ -38,9 +40,19 @@
 		background-color: rgba(#000, .9);
 	}
 	.dialog-wrapper{
-		padding: 30px;
+		width: 100%;
+		max-width: 500px;
+		padding: 0 30px 30px 30px;
 		background-color: #E7F6FF;
 		/* box-shadow: ; */
+	}
+	header{
+		margin-bottom: 15px;
+		margin-inline: -30px;
+		padding-block: 24px;
+		padding-inline: 30px;
+		background-color: $accent;
+		color: #fff;
 	}
 	.viewport-footer{
 		padding-top: 20px;

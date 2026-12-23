@@ -1,0 +1,76 @@
+<script setup >
+    const $props = defineProps({
+        todos: {
+            type: Array,
+            default: () => []
+        }
+    });
+
+</script>
+
+<template>
+    <div>
+        <h2>List</h2>
+        
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Status</th>
+                <th>Task</th>
+                <th><slot></slot></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="(todo, i) in todos" :key="todo.id">
+                <td>
+                    {{ i+1 }}
+                </td>
+                <td>
+                    <i class="fa-solid fa-2x fa-square w3-text-light-gray" v-if="todo.status=='not_started'"></i>
+                    <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
+                    <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i>
+
+                </td>
+                <td>{{ todo.text }}</td>
+                <td>
+                    <button>
+                        <i class="fa-solid fa-pen-to-square"></i>
+                            Edit
+                    </button>
+                    <button>
+                        <i class="fa-solid fa-trash-can"></i>
+                            Delete
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</template>
+
+<style lang="scss" scoped>
+table{
+    width: 100%;
+}
+thead th{
+    padding-bottom: 10px;
+    border-bottom: 1px solid;
+}
+tbody{
+    td{
+        &:last-child{
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+    }
+}
+td, th{
+    text-align: left;
+
+    &:last-child{
+        text-align: right;
+    }
+}
+</style>
