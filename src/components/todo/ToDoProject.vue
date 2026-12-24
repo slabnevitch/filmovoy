@@ -43,7 +43,6 @@
 	}
 
 	function deleteItem(item) {
-		console.log('deleteItem')
 		console.log(item)
 	    $modals.show("deleteItem").then(() => {
 	        let index = getIndex(item);
@@ -100,7 +99,7 @@
 				:todos="todoList"
 				@toggle="toggleStatus"
 				@delete="deleteItem"
-				@edit="showModal(false, item)"
+				@edit="showModal(false, $event)"
 				>
 				<button @click="showModal(true)">New item</button>
 			</to-do-list>

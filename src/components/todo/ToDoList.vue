@@ -10,7 +10,7 @@
     const $emit = defineEmits(['edit', 'toggle', 'delete']);
 
     function emits(emit, payload){
-        console.log(emit)
+        console.log(payload)
         $emit(emit, payload);
     }
 </script>
