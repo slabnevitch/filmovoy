@@ -7,9 +7,10 @@
             default: () => []
         }
     });
-    const $emit = defineEmits(['edit', 'toggleStatus', 'delete']);
+    const $emit = defineEmits(['edit', 'toggle', 'delete']);
 
     function emits(emit, payload){
+        console.log(emit)
         $emit(emit, payload);
     }
 </script>
@@ -34,10 +35,15 @@
                     {{ i+1 }}
                 </td>
                 <td>
-                    <button @click="emits('toggleStatus', todo)">
-                        <i class="fa-solid fa-2x fa-square w3-text-light-gray" v-if="todo.status=='not_started'"></i>
-                        <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
-                        <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i>
+                    <button @click="emits('toggle', todo)">
+                        <i class="fa-solid fa-2x fa-square w3-text-light-gray"
+                            :class="{
+                                'fa-square': todo.status=='not_started',
+                                'fa-square-minus': todo.status=='in_progress',
+                                'fa-square-check': todo.status=='completed'
+                            }"></i>
+                        <!-- <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
+                        <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i> -->
                     </button>
 
                 </td>

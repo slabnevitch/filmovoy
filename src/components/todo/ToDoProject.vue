@@ -13,7 +13,7 @@
 	const todoList = ref([]);
 
 	function showModal(new_item = true, item = {}) {
-		console.log('showModal')
+		console.log(item)
 		if (new_item) {
 			console.log('IF')
         // Prepare a new item
@@ -43,6 +43,8 @@
 	}
 
 	function deleteItem(item) {
+		console.log('deleteItem')
+		console.log(item)
 	    $modals.show("deleteItem").then(() => {
 	        let index = getIndex(item);
 	        if (index >= 0) {
@@ -98,6 +100,7 @@
 				:todos="todoList"
 				@toggle="toggleStatus"
 				@delete="deleteItem"
+				@edit="showModal(false, item)"
 				>
 				<button @click="showModal(true)">New item</button>
 			</to-do-list>
@@ -105,6 +108,11 @@
 			<Modal name="newEditItem" title="To Do Item">
 				<to-do-item-form v-model="emptyItem"></to-do-item-form>
 			</Modal>
+			
+			<Modal name="deleteItem" title="Delete Item">
+				<!-- <to-do-item-form v-model="emptyItem"></to-do-item-form> -->
+			</Modal>
+
 	
 			<!-- <div class="todo__list list-todo">
 				<div class="list-todo__chapter">

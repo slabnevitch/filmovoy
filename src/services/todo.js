@@ -17,6 +17,7 @@ const service = {
         return item.text.length>0;
     },
     makeCopy(item){
+        console.log(JSON.parse(JSON.stringify(item)))
         return JSON.parse(JSON.stringify(item))
     },
     toggleStatus(status){
