@@ -1,5 +1,5 @@
 <script setup>
-	import {ref, computed, inject} from 'vue';
+	import {ref, computed, inject, provide} from 'vue';
 	import todoService from '@/services/todo';
 	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
 	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
@@ -11,9 +11,19 @@
 	const filter = ref('');//строка поиска по названию
 	const emptyItem = ref(todoService.getDefault());//создаем реактивный пустой шаблон айтема
 	const todoList = ref([]);
+	
+	const modalToClose = ref(false);
+
+	function updateCloseModal() {
+	modalToClose.value = true;
+	}
+
+	provide('location', {
+		modalToClose,
+		updateCloseModal
+	});
 
 	function showModal(new_item = true, item = {}) {
-		console.log(item)
 		if (new_item) {
 			console.log('IF')
         // Prepare a new item
@@ -94,9 +104,10 @@
 			<to-do-summary
 				:items="todoList"></to-do-summary>
 			<to-do-filter v-model="filter"></to-do-filter>
-			<div>{{ todoList }}</div>
+			<!-- <div>{{ todoList }}</div> -->
 			<to-do-list
 				:todos="todoList"
+				:filter
 				@toggle="toggleStatus"
 				@delete="deleteItem"
 				@edit="showModal(false, $event)"
@@ -104,8 +115,8 @@
 				<button @click="showModal(true)">New item</button>
 			</to-do-list>
 			<!-- Modals -->
-			<Modal name="newEditItem" title="To Do Item">
-				<to-do-item-form v-model="emptyItem"></to-do-item-form>
+			<Modal name="newEditItem" title="To Do Item" :modalToClose @updateModalToClose="modalToClose = false">
+				<to-do-item-form v-model="emptyItem" ></to-do-item-form>
 			</Modal>
 			
 			<Modal name="deleteItem" title="Delete Item">
@@ -162,6 +173,7 @@
 		max-width: 960px;
 		margin-inline: auto;
 		border: 1px solid #97A4AA;
+		background-color: lightgray;
 	}
 	.todo__list {}
 	.list-todo {}

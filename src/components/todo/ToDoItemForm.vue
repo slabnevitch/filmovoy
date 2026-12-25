@@ -1,27 +1,32 @@
 <script setup >
-    import {ref} from 'vue';
+    import {ref, inject} from 'vue';
     import todoService from '@/services/todo';
 
     const currentItem = defineModel();
-    // const $props = defineProps({
-    //     transitionedItem:{
-    //         type: Object,
-    //         default: () => {}
-    //     }
+    // const defineProps = ({
+    //     modalToClose: { type: Boolean, default: false }
     // })
+    // const $emit = defineEmits(['inputChange']);
+   
     const item = ref({});
-
-    function selectChange(){
-
+    function taskTextChange(){
+        // console.log(currentItem)
+        console.log('change')
+        // $emit('inputChange')
+        updateCloseModal();
     }
+    function selectChange(){
+    }
+    const { modalToClose, updateCloseModal } = inject('location')
 </script>
 
 <template>
-    {{ currentItem.status }}
     <div class="item-form">
         <div class="item-form__col">
             <div class="item-form__label">Задание</div>
-            <input class="item-form__inp" type="text" v-model="currentItem.text">
+            <input class="item-form__inp" type="text" 
+                @change="taskTextChange"
+                v-model="currentItem.text">
         </div>
         <div class="item-form__col">
             <div class="item-form__label">Статус задания</div>

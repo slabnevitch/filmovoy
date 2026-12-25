@@ -1,7 +1,7 @@
 <template>
 	<div class="viewport-wrapper" v-if="_show">                
 		<div class="dialog-wrapper">
-			<header>{{$props.title}}</header>                        
+			<header>{{$props.title}}</header>                    
 			<main><slot></slot></main>                               
 			<footer class="viewport-footer">
 				<button @click="closeModal(true)">Accept</button>      
@@ -12,18 +12,28 @@
 </template>
 
 <script setup>
-	import { inject, computed} from "vue";
+	import { inject, computed, watch} from "vue";
 
+	const $emit = defineEmits(['updateModalToClose'])
 	const $props = defineProps({                                      
     	name: { type: String, default: "" },
-    	title: { type: String, default: "Модальный диалог" }
+    	title: { type: String, default: "Модальный диалог" },
+		modalToClose: { type: Boolean, default: false }
     }),
     $modals = inject("$modals"),                                
-	    _show = computed(() => {                                    
-	    	return $modals.active() == $props.name;
+	_show = computed(() => {                                    
+		return $modals.active() == $props.name;
     });
+	console.log($props.modalToClose)
+	
+	watch(() => $props.modalToClose, (newVal, oldVal) => {
+		console.log('watch')
+		if(newVal ) closeModal(true)
+	});
     function closeModal(accept = false) {
-	   accept ? $modals.accept() : $modals.cancel();            
+		console.log('close modal!')
+	   accept ? $modals.accept() : $modals.cancel();
+	   $emit('updateModalToClose');    
 	}
 </script>
 
@@ -37,7 +47,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background-color: rgba(#000, .9);
+		background-color: rgba(#000, .6);
 	}
 	.dialog-wrapper{
 		width: 100%;

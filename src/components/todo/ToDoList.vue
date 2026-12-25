@@ -1,13 +1,27 @@
 <script setup >
     import todoService from '@/services/todo';
+    import {computed} from 'vue';
 
     const $props = defineProps({
         todos: {
             type: Array,
             default: () => []
+        },
+        filter:{
+            type: String,
+            default: ''
         }
     });
     const $emit = defineEmits(['edit', 'toggle', 'delete']);
+
+    const filteredTodos = computed(() => {
+        if($props.filter){
+            return $props.todos.filter((item) => item.text.toUpperCase().includes($props.filter.toUpperCase()));
+
+        }else{
+            return $props.todos;
+        }
+    })
 
     function emits(emit, payload){
         console.log(payload)
@@ -30,7 +44,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr v-for="(todo, i) in todos" :key="todo.id">
+            <tr v-for="(todo, i) in filteredTodos" :key="todo.id">
                 <td>
                     {{ i+1 }}
                 </td>
@@ -38,9 +52,9 @@
                     <button @click="emits('toggle', todo)">
                         <i class="fa-solid fa-2x fa-square w3-text-light-gray"
                             :class="{
-                                'fa-square': todo.status=='not_started',
-                                'fa-square-minus': todo.status=='in_progress',
-                                'fa-square-check': todo.status=='completed'
+                                'fa-square pending': todo.status=='not_started',
+                                'fa-square-minus progress': todo.status=='in_progress',
+                                'fa-square-check completed': todo.status=='completed'
                             }"></i>
                         <!-- <i class="fa-solid fa-2x fa-square-minus w3-text-teal" v-if="todo.status=='in_progress'"></i>
                         <i class="fa-solid fa-2x fa-square-check w3-text-green" v-if="todo.status=='completed'"></i> -->
@@ -66,6 +80,7 @@
 <style lang="scss" scoped>
 table{
     width: 100%;
+    border-collapse: collapse;
 }
 thead th{
     padding-bottom: 10px;
@@ -79,12 +94,28 @@ tbody{
             gap: 7px;
         }
     }
+    tr{
+        &:nth-child(odd){
+            background-color: darkgray;
+            color: #fff;
+        }
+    }
 }
 td, th{
+    padding: 7px;
     text-align: left;
 
     &:last-child{
         text-align: right;
     }
+}
+.pending{
+    color:#F1F1F1;
+}
+.progress{
+    color: #009688;
+}
+.completed{
+    color: #4CAF50;
 }
 </style>
