@@ -1,5 +1,11 @@
 const service = {
-	getDefault() {//
+	getDefaultProject() {
+         return {
+            id: Date.now().toString(16) +"_"+ Math.ceil(Math.random()*1000).toString(16),
+            name: "",
+        }
+    },
+    getDefault() {//
         return {
             id: Date.now().toString(16) +"_"+ Math.ceil(Math.random()*1000).toString(16),
             text: "",

@@ -3,21 +3,17 @@
     import todoService from '@/services/todo';
 
     const currentItem = defineModel();
-    // const defineProps = ({
-    //     modalToClose: { type: Boolean, default: false }
-    // })
-    // const $emit = defineEmits(['inputChange']);
-   
-    const item = ref({});
+    const defineProps = ({
+        isStatusSelect: { type: Boolean, default: true }
+    });
+
     function taskTextChange(){
         // console.log(currentItem)
         console.log('change')
-        // $emit('inputChange')
-        updateCloseModal();
+  
+        // updateCloseModal();
     }
-    function selectChange(){
-    }
-    const { modalToClose, updateCloseModal } = inject('location')
+    // const { modalToClose, updateCloseModal } = inject('location')
 </script>
 
 <template>
@@ -28,11 +24,11 @@
                 @change="taskTextChange"
                 v-model="currentItem.text">
         </div>
-        <div class="item-form__col">
+        <div v-if="isStatusSelect" class="item-form__col">
             <div class="item-form__label">Статус задания</div>
             <select 
                 v-model="currentItem.status" 
-                @change="selectChange">
+               >
                 <option v-for="item in todoService.getStatusList()" 
                     :key="item.id" 
                     :value="item.id">

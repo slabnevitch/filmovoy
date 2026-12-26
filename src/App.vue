@@ -2,8 +2,9 @@
 import Favorites from './components/Favorites.vue'
 import Search from './components/Search.vue'
 import Sneakers from '@/components/Sneakers.vue'
-import ToDoProject from "@/components/todo/ToDoProject.vue"
-import MainHeader from "@/components/todo/headers/MainHeader.vue"
+// import ToDoProject from "@/components/todo/ToDoProject.vue"
+// import MainHeader from "@/components/todo/headers/MainHeader.vue"
+import TodoSidebar from "@/components/todo/TodoSidebar.vue"
 
 import {ref, shallowRef,  provide, inject } from 'vue'
 
@@ -29,14 +30,12 @@ const data = ref({name: 'Skotnik', lastname: 'bredov'})
 </script>
 
 <template>
-    <div class="todo">
-      <main-header></main-header>
-      <to-do-project></to-do-project> 
-      <!-- <main></main> -->
+    <div class="todo-app">
+      <todo-sidebar></todo-sidebar>
+      <main>
+        <router-view></router-view>
+      </main>
     </div>
-    <Modal name="myModal" title="Пример модального компонента">
-         Здесь есть важное содержание
-  </Modal>
 
     <!-- <i class="fa-brands fa-vuejs"></i> -->
 
@@ -53,6 +52,14 @@ const data = ref({name: 'Skotnik', lastname: 'bredov'})
 </template>
 
 <style lang="scss">
+  .todo-app{
+    height: 100%;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+  }
+  main{
+    
+  }
   .movies__list{
    display: grid;
    gap: 30px;

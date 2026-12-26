@@ -30,10 +30,6 @@
 </script>
 
 <template>
-    <div>
-        <h2>List</h2>
-        
-    </div>
     <table>
         <thead>
             <tr>
@@ -82,6 +78,7 @@ table{
     width: 100%;
     border-collapse: collapse;
 }
+
 thead th{
     padding-bottom: 10px;
     border-bottom: 1px solid;

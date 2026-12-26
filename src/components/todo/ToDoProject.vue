@@ -1,11 +1,18 @@
 <script setup>
 	import {ref, computed, inject, provide} from 'vue';
+	import { useRoute, useRouter } from "vue-router"
 	import todoService from '@/services/todo';
 	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
 	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
 	import ToDoItemForm from '@/components/todo/ToDoItemForm.vue';
 	import ToDoList from '@/components/todo/ToDoList.vue';
 
+	const $props = defineProps({
+		title: {
+			type: String,
+			default: ''
+		}	
+	});
 
 	const $modals = inject("$modals");
 	const filter = ref('');//строка поиска по названию
@@ -100,7 +107,14 @@
 </script>
 
 <template>
-		<div class="todo__body">
+	<div class="todo">
+      <!-- <main-header></main-header> -->
+	   <div style="background-color: #fff;">
+		   <code style="background-color: #fff;">{{ useRoute().params }}</code>
+
+	   </div>
+	   <h1 class="todo__title">{{ title }}</h1>
+      <div class="todo__body">
 			<to-do-summary
 				:items="todoList"></to-do-summary>
 			<to-do-filter v-model="filter"></to-do-filter>
@@ -112,7 +126,7 @@
 				@delete="deleteItem"
 				@edit="showModal(false, $event)"
 				>
-				<button @click="showModal(true)">New item</button>
+				<button class="btn-new-item" @click="showModal(true)">New item</button>
 			</to-do-list>
 			<!-- Modals -->
 			<Modal name="newEditItem" title="To Do Item" :modalToClose @updateModalToClose="modalToClose = false">
@@ -156,8 +170,10 @@
 						</li>
 					</ul>
 				</div>
-			</div>
- -->		</div>
+			</div>-->
+		</div>
+    </div>
+		
 </template>
 
 
@@ -202,4 +218,11 @@
 	.list-todo__name {
 
 	}
+	.btn-new-item{
+		@include but-null;
+		padding: 10px;
+		font-size: 20px;
+    background-color: $accent;
+    color: #fff;
+}
 </style>
