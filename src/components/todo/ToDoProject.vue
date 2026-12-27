@@ -5,6 +5,7 @@
 	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
 	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
 	import ToDoItemForm from '@/components/todo/ToDoItemForm.vue';
+	import MainHeader from "@/components/todo/headers/MainHeader.vue"
 	import ToDoList from '@/components/todo/ToDoList.vue';
 
 	const $props = defineProps({
@@ -109,12 +110,14 @@
 
 <template>
 	<div class="todo">
-      <!-- <main-header></main-header> -->
-	   <div style="background-color: #fff;">
+      <main-header
+		:projectId="id"
+	  	:projectName="todoService.loadProjects().find(proj => proj.id.toString() === id).name "></main-header>
+	   <!-- <div style="background-color: #fff;">
 		   <code style="background-color: #fff;">{{ todoList }}</code>
 
-	   </div>
-	   <h1 class="todo__title">{{ todoService.loadProjects().find(proj => proj.id.toString() === id).name }}</h1>
+	   </div> -->
+	   
       <div class="todo__body">
 			<to-do-summary
 				:items="todoList"></to-do-summary>
@@ -180,6 +183,13 @@
 
 
 <style lang="scss" scoped>
+	.todo {
+		height: 100%;
+		display: grid;
+		grid-template-rows: auto 1fr;
+    align-content: center;
+		background-color: #607D8B;
+	}
 	
 	// .todo__wrap {
 		// 	max-width: 500px;
@@ -192,6 +202,7 @@
 		border: 1px solid #97A4AA;
 		background-color: lightgray;
 	}
+	
 	.todo__list {}
 	.list-todo {}
 	.list-todo__chapter {}

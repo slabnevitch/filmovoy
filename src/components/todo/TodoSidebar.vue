@@ -37,12 +37,24 @@
 
 <style lang="scss" scoped>
 h1{
+    padding: 15px;
     font-weight: bold;
     font-size: 20px;
 }
 aside{
-    padding: 15px;
     background-color: $accent;
 color: #fff;
-}   
+}
+li{
+    list-style-type: none;
+
+    a{
+        padding: 15px;
+        display: block;
+    }
+}
+.w3-yellow{
+    background-color: #FFEB3C;
+    color: #000;
+}
 </style>

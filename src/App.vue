@@ -65,13 +65,7 @@ const data = ref({name: 'Skotnik', lastname: 'bredov'})
    gap: 30px;
    margin-bottom: 40px;
   }
-  .todo {
-		height: 100%;
-		display: grid;
-		grid-template-rows: 50px 1fr;
-    align-content: center;
-		background-color: #607D8B;
-	}
+  
   #app{
     height: 100dvh;
   }

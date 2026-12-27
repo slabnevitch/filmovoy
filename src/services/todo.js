@@ -44,8 +44,7 @@ const service = {
             id,
             projectTodoList: []
         };
-        console.log(newProject)
-        console.log(JSON.stringify(newProject))
+
         projects = [...projects];
         projects.push(newProject);
         service.saveProjects(projects);
