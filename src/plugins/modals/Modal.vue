@@ -24,7 +24,6 @@
 	_show = computed(() => {                                    
 		return $modals.active() == $props.name;
     });
-	console.log($props.modalToClose)
 	
 	watch(() => $props.modalToClose, (newVal, oldVal) => {
 		console.log('watch')

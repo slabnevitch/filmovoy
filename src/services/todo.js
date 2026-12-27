@@ -1,10 +1,10 @@
 const service = {
-	getDefaultProject() {
-         return {
-            id: Date.now().toString(16) +"_"+ Math.ceil(Math.random()*1000).toString(16),
-            name: "",
-        }
-    },
+	// getDefaultProject() {
+    //      return {
+    //         id: Date.now().toString(16) +"_"+ Math.ceil(Math.random()*1000).toString(16),
+    //         name: "",
+    //     }
+    // },
     getDefault() {//
         return {
             id: Date.now().toString(16) +"_"+ Math.ceil(Math.random()*1000).toString(16),
@@ -35,6 +35,35 @@ const service = {
             case "completed":
                 return "not_started"
         }
+    },
+    createProject(name){
+        let projects = service.loadProjects();
+        const id = projects.length ? projects.length + 1 : 1;
+        const newProject = {
+            name: name.value,
+            id,
+            projectTodoList: []
+        };
+        console.log(newProject)
+        console.log(JSON.stringify(newProject))
+        projects = [...projects];
+        projects.push(newProject);
+        service.saveProjects(projects);
+    },
+    saveProjects(projects){
+        localStorage.setItem('todoProjects', JSON.stringify(projects));
+    },
+    loadProjects(){
+        let projects = localStorage.getItem('todoProjects');
+        console.log(projects)
+
+        if(!projects){
+            projects = [];
+        }else{
+            projects = JSON.parse(projects)
+        }
+        console.log(projects)
+        return projects;
     }
 }
 export default service;

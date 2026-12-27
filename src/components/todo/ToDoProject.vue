@@ -8,12 +8,12 @@
 	import ToDoList from '@/components/todo/ToDoList.vue';
 
 	const $props = defineProps({
-		title: {
+		id: {
 			type: String,
 			default: ''
 		}	
 	});
-
+	console.log($props.id)
 	const $modals = inject("$modals");
 	const filter = ref('');//строка поиска по названию
 	const emptyItem = ref(todoService.getDefault());//создаем реактивный пустой шаблон айтема
@@ -34,7 +34,8 @@
 		if (new_item) {
 			console.log('IF')
         // Prepare a new item
-			emptyItem.value = todoService.getDefault()
+			emptyItem.value = todoService.getDefault();
+			emptyItem.value.projectId = $props.id;
 		} else {
         // Make a copy of the item for editing
 			emptyItem.value = todoService.makeCopy(item);
@@ -110,17 +111,17 @@
 	<div class="todo">
       <!-- <main-header></main-header> -->
 	   <div style="background-color: #fff;">
-		   <code style="background-color: #fff;">{{ useRoute().params }}</code>
+		   <code style="background-color: #fff;">{{ todoList }}</code>
 
 	   </div>
-	   <h1 class="todo__title">{{ title }}</h1>
+	   <h1 class="todo__title">{{ todoService.loadProjects().find(proj => proj.id.toString() === id).name }}</h1>
       <div class="todo__body">
 			<to-do-summary
 				:items="todoList"></to-do-summary>
 			<to-do-filter v-model="filter"></to-do-filter>
 			<!-- <div>{{ todoList }}</div> -->
 			<to-do-list
-				:todos="todoList"
+				:todos="todoList.filter(todo => todo.projectId === id)"
 				:filter
 				@toggle="toggleStatus"
 				@delete="deleteItem"
@@ -130,7 +131,7 @@
 			</to-do-list>
 			<!-- Modals -->
 			<Modal name="newEditItem" title="To Do Item" :modalToClose @updateModalToClose="modalToClose = false">
-				<to-do-item-form v-model="emptyItem" ></to-do-item-form>
+				<to-do-item-form v-model="emptyItem"></to-do-item-form>
 			</Modal>
 			
 			<Modal name="deleteItem" title="Delete Item">
@@ -186,7 +187,7 @@
 		// }
 	.todo__body {
 			width: 100%;
-		max-width: 960px;
+
 		margin-inline: auto;
 		border: 1px solid #97A4AA;
 		background-color: lightgray;

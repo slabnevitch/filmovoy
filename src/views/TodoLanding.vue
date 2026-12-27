@@ -1,37 +1,17 @@
 <script setup >
-    import ToDoProject from '@/components/todo/ToDoProject.vue';
     import {ref, inject} from 'vue';
     import todoService from '@/services/todo';
-    import ToDoItemForm from '@/components/todo/ToDoItemForm.vue';
+    import { useSavedEvent } from '@/services/todoEvent';
     
     const $modals = inject("$modals");
-    const projectItem = ref(todoService.getDefaultProject());//создаем реактивный пустой шаблон прокта
-    const projectsList = ref([]);
+    const projectName = ref('');
+    const { emitSaved } = useSavedEvent();
 
     function showModal(new_item = true, item = {}) {
-		if (new_item) {
-			console.log('IF')
-
-			projectItem.value = todoService.getDefaultProject()
-		} else {
-
-			// emptyItem.value = todoService.makeCopy(item);
-		}
-
     // Open the modal
 		$modals.show("newProjectItem").then(() => {
-			if (new_item) {
-            // Add to the list
-				projectsList.value.push(projectItem.value)
-			} else {
-            // Replace item
-				let index = getIndex(item);
-				if (index >= 0) {
-					projectsList.value[index] = projectItem.value
-				} else {
-					alert("Error updating the item")
-				}
-			}
+			todoService.createProject(projectName);
+            emitSaved();
 		}, () => {
         // Handle cancellation, in this case, just ignore.
 		})
@@ -54,7 +34,11 @@
             </div>
        </div>
        <Modal name="newProjectItem" title="Set new ToDo project">
-            <to-do-item-form v-model="projectItem" :isStatusSelect="false"></to-do-item-form>
+            <label>
+                <span>Project name:</span>
+                <input type="text" v-model="projectName">
+            </label>
+          
         </Modal>
     </div>
 </template>
