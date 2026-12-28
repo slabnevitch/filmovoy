@@ -1,4 +1,10 @@
 <script setup>
+	import todoService from '@/services/todo'
+	 import { useSavedEvent } from '@/services/todoEvent';
+	 import { useRouter } from "vue-router"
+	
+	 const { emitSaved } = useSavedEvent();
+	 const $router=useRouter();
 	const $props = defineProps({
 		projectId: {
 			type: String,
@@ -9,13 +15,19 @@
 			default: ''
 		}
 	});
+
+	const remove = () => {
+		todoService.removeProject($props.projectId);
+		 emitSaved();
+		 $router.push({name: 'landing'});
+	}
 </script>
 
 <template>
     <div class="todo__header">
         <i class="todo__logo fa-solid fa-clipboard-list"></i>
         <h1 class="todo__title">{{projectName }}</h1>
-		<button class="todo__remove-proj">Delete project</button>
+		<button @click="remove" class="todo__remove-proj">Delete project</button>
     </div>
 </template>
 

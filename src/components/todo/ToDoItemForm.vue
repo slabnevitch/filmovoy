@@ -3,9 +3,9 @@
     import todoService from '@/services/todo';
 
     const currentItem = defineModel();
-    const defineProps = ({
-        isStatusSelect: { type: Boolean, default: true }
-    });
+    // const defineProps = ({
+    //     isStatusSelect: { type: Boolean, default: true }
+    // });
 
     function taskTextChange(){
         // console.log(currentItem)
@@ -24,7 +24,7 @@
                 @change="taskTextChange"
                 v-model="currentItem.text">
         </div>
-        <div v-if="isStatusSelect" class="item-form__col">
+        <div class="item-form__col">
             <div class="item-form__label">Статус задания</div>
             <select 
                 v-model="currentItem.status" 

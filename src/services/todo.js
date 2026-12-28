@@ -36,6 +36,28 @@ const service = {
                 return "not_started"
         }
     },
+    addTodo(item, id){
+        console.log(id)
+        let projects = service.loadProjects();
+        const needProject = projects.find(proj => proj.id === Number(id) );
+        const index = service.getProjectIndex(needProject.id, projects);
+        
+        projects[index].projectTodoList.push(item);
+        service.saveProjects(projects);
+        // console.log(index)
+    },
+    // loadProjects(){
+    //     let todos = localStorage.getItem('todos');
+    //     console.log(todos)
+
+    //     if(!todos){
+    //         todos = [];
+    //     }else{
+    //         todos = JSON.parse(todos)
+    //     }
+    //     console.log(todos)
+    //     return todos;
+    // },
     createProject(name){
         let projects = service.loadProjects();
         const id = projects.length ? projects.length + 1 : 1;
@@ -52,6 +74,22 @@ const service = {
     saveProjects(projects){
         localStorage.setItem('todoProjects', JSON.stringify(projects));
     },
+    removeProject(id){
+        let projects = service.loadProjects();
+        console.log(projects)
+        projects.splice(service.getProjectIndex(id, projects), 1);
+        service.saveProjects(projects);
+    },
+    getProjectIndex(id, arr) {
+	    let index = arr.findIndex(it => {
+	        return id == it.id
+	    })
+	    if (index == -1) {
+	        return false
+	    } else {
+	        return index
+	    }
+	},
     loadProjects(){
         let projects = localStorage.getItem('todoProjects');
         console.log(projects)
