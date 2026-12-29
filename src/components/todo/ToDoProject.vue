@@ -16,11 +16,6 @@
 		}	
 	});
 
-	// const {projects} = toRefs(useGetProjects());
-	// watch(() => projects.value, (newValue) => {
-	// 	myProjects.value = projects.value;
-	// }, {immediate: true})
-	// console.log(projects);
 	const $modals = inject("$modals");
 	const filter = ref('');//строка поиска по названию
 	const emptyItem = ref(todoService.getDefault());//создаем реактивный пустой шаблон айтема
@@ -35,9 +30,7 @@
 
 	updateProjects();
 	console.log(projects.value);
-	watchEffect(() => projects.value, (newValue) => {
-		console.log('projects is Changed!')
-	})
+	
 	const getCurrentProject = computed(() => projects.value.find(proj => proj.id.toString() === $props.id));
 
 	function updateCloseModal() {
@@ -58,7 +51,6 @@
 		} else {
         // Make a copy of the item for editing
 			emptyItem.value = todoService.makeCopy(item);
-			console.log(emptyItem.value );
 		}
 
     // Open the modal
@@ -66,8 +58,10 @@
 			if (new_item) {
             // Add to the list
 				// todoList.value.push(emptyItem.value);
-				todoService.addTodo(emptyItem.value, $props.id)
-				updateProjects();
+				if (todoService.validateTodo(emptyItem.value)){
+					todoService.addTodo(emptyItem.value, $props.id)
+					updateProjects();
+				}
 			} else {
             // Replace item
 					var currentTodo = getCurrentProject.value.projectTodoList.find(todo => todo.id === item.id);
@@ -118,7 +112,7 @@
 
 <template>
 	<div class="todo">
-	<div>{{ projects }}</div>
+	<!-- <div>{{ projects }}</div> -->
 		<main-header
 			:projectId="id"
 			:projectName="getCurrentProject.name ">
@@ -126,7 +120,7 @@
 	   
       <div class="todo__body">
 			<to-do-summary
-				:items="todoList">
+				:items="getCurrentProject.projectTodoList">
 			</to-do-summary>
 			
 			<to-do-filter v-model="filter"></to-do-filter>

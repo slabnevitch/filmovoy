@@ -10,8 +10,10 @@
     function showModal(new_item = true, item = {}) {
     // Open the modal
 		$modals.show("newProjectItem").then(() => {
-			todoService.createProject(projectName);
-            emitSaved();
+            if(todoService.validateTodo({text: projectName.value})){
+                todoService.createProject(projectName);
+                emitSaved();
+            }
 		}, () => {
         // Handle cancellation, in this case, just ignore.
 		})
