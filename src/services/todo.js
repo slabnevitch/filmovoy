@@ -92,14 +92,14 @@ const service = {
 	},
     loadProjects(){
         let projects = localStorage.getItem('todoProjects');
-        console.log(projects)
+        // console.log(projects)
 
         if(!projects){
             projects = [];
         }else{
             projects = JSON.parse(projects)
         }
-        console.log(projects)
+        // console.log(projects)
         return projects;
     }
 }

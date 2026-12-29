@@ -1,8 +1,8 @@
 <script setup>
-	import {ref, toRefs, computed, inject, provide, watch} from 'vue';
+	import {ref, toRefs, computed, inject, provide, watch, watchEffect} from 'vue';
 	import { useRoute, useRouter } from "vue-router"
 	import todoService from '@/services/todo';
-	import useGetProjects from '@/services/getProjects';
+	// import useGetProjects from '@/services/getProjects';
 	import ToDoSummary from '@/components/todo/ToDoSummary.vue';
 	import ToDoFilter from '@/components/todo/ToDoFilter.vue';
 	import ToDoItemForm from '@/components/todo/ToDoItemForm.vue';
@@ -16,18 +16,29 @@
 		}	
 	});
 
-	const myProjects = ref([]);
-	const {projects} = toRefs(useGetProjects());
-	watch(() => projects.value, (newValue) => {
-		myProjects.value = projects.value;
-	}, {immediate: true})
-	console.log(projects);
+	// const {projects} = toRefs(useGetProjects());
+	// watch(() => projects.value, (newValue) => {
+	// 	myProjects.value = projects.value;
+	// }, {immediate: true})
+	// console.log(projects);
 	const $modals = inject("$modals");
 	const filter = ref('');//строка поиска по названию
 	const emptyItem = ref(todoService.getDefault());//создаем реактивный пустой шаблон айтема
+	const projects = ref([]);
 	const todoList = ref([]);
 	
 	const modalToClose = ref(false);
+
+	function updateProjects(){
+		projects.value = todoService.loadProjects();
+	}
+
+	updateProjects();
+	console.log(projects.value);
+	watchEffect(() => projects.value, (newValue) => {
+		console.log('projects is Changed!')
+	})
+	const getCurrentProject = computed(() => projects.value.find(proj => proj.id.toString() === $props.id));
 
 	function updateCloseModal() {
 	modalToClose.value = true;
@@ -40,29 +51,28 @@
 
 	function showModal(new_item = true, item = {}) {
 		if (new_item) {
-			console.log('IF')
+			
         // Prepare a new item
 			emptyItem.value = todoService.getDefault();
 			emptyItem.value.projectId = $props.id;
 		} else {
         // Make a copy of the item for editing
 			emptyItem.value = todoService.makeCopy(item);
+			console.log(emptyItem.value );
 		}
 
     // Open the modal
 		$modals.show("newEditItem").then(() => {
 			if (new_item) {
             // Add to the list
-				todoList.value.push(emptyItem.value);
+				// todoList.value.push(emptyItem.value);
 				todoService.addTodo(emptyItem.value, $props.id)
+				updateProjects();
 			} else {
             // Replace item
-				let index = getIndex(item);
-				if (index >= 0) {
-					todoList.value[index] = emptyItem.value
-				} else {
-					alert("Error updating the item")
-				}
+					var currentTodo = getCurrentProject.value.projectTodoList.find(todo => todo.id === item.id);
+					getCurrentProject.value.projectTodoList[getIndex(currentTodo, getCurrentProject.value.projectTodoList)] = emptyItem.value;
+					todoService.saveProjects(projects.value);
 			}
 		}, () => {
         // Handle cancellation, in this case, just ignore.
@@ -70,17 +80,16 @@
 	}
 
 	function deleteItem(item) {
-		console.log(item)
 	    $modals.show("deleteItem").then(() => {
-	        let index = getIndex(item);
-	        if (index >= 0) {
-	           todoList.value.splice(index, 1)
-	        }
+			var currentTodo = getCurrentProject.value.projectTodoList.find(todo => todo.id === item.id);
+	        let index = getIndex(currentTodo, getCurrentProject.value.projectTodoList);
+			getCurrentProject.value.projectTodoList.splice(index, 1);
+			todoService.saveProjects(projects.value);
 	    }, () => { })
 	}
 
-	function getIndex(item) {
-	    let index = todoList.value.findIndex(it => {
+	function getIndex(item, arr) {
+	    let index = arr.findIndex(it => {
 	        return it.id == item.id
 	    })
 	    if (index == -1) {
@@ -89,18 +98,31 @@
 	        return index
 	    }
 	}
+	
+	// function getIndex(item) {
+	//     let index = projects.value.findIndex(it => {
+	//         return it.id == item.id
+	//     })
+	//     if (index == -1) {
+	//         return false
+	//     } else {
+	//         return index
+	//     }
+	// }
 
 	function toggleStatus(item){
-	    item.status=todoService.toggleStatus(item.status)
+	    item.status=todoService.toggleStatus(item.status);
+		todoService.saveProjects(projects.value);
 	}
 </script>
 
 <template>
 	<div class="todo">
-      <main-header
-		:projectId="id"
-	  	:projectName="projects.find(proj => proj.id.toString() === id).name ">
-	</main-header>
+	<div>{{ projects }}</div>
+		<main-header
+			:projectId="id"
+			:projectName="getCurrentProject.name ">
+		</main-header>
 	   
       <div class="todo__body">
 			<to-do-summary
@@ -110,7 +132,7 @@
 			<to-do-filter v-model="filter"></to-do-filter>
 
 			<to-do-list
-				:todos="myProjects.find(proj => proj.id === Number(id)).projectTodoList"
+				:todos="projects.find(proj => proj.id.toString() === $props.id).projectTodoList"
 				:filter
 				@toggle="toggleStatus"
 				@delete="deleteItem"
